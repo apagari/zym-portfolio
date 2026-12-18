@@ -1,219 +1,129 @@
 ---
 import { getCollection } from 'astro:content';
-// Component Imports
 import CallToAction from '../components/CallToAction.astro';
-// Page section components
 import ContactCTA from '../components/ContactCTA.astro';
 import Grid from '../components/Grid.astro';
 import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
-import Pill from '../components/Pill.astro';
 import PortfolioPreview from '../components/PortfolioPreview.astro';
-import Skills from '../components/Skills.astro';
-// Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Content Fetching: List four most recent work projects
 const projects = (await getCollection('work'))
 	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
 	.slice(0, 4);
-
-// Full Astro Component Syntax:
-// https://docs.astro.build/basics/astro-components/
 ---
 
 <BaseLayout>
-	<div class="stack gap-20 lg:gap-30">
-		<div class="wrapper stack gap-8 lg:gap-20">
-			<header class="hero">
-				<Hero
-					title="Hello, my name is Jeanine White"
-					tagline="I am a Creative Developer who is currently based in Portland, Oregon."
-					align="start"
-				>
-					<div class="roles">
-						<Pill>
-							<Icon icon="code" size="1.33em" /> Developer
-						</Pill>
-						<Pill>
-							<Icon icon="microphone-stage" size="1.33em" /> Speaker
-						</Pill>
-						<Pill>
-							<Icon icon="pencil-line" size="1.33em" /> Writer
-						</Pill>
-					</div>
-				</Hero>
+	<main class="stack gap-20 lg:gap-30">
+		<section class="wrapper intro">
+			<Hero
+				title="Hi, I’m Zym."
+				tagline="IT student who enjoys backend work and is learning to build complete projects."
+				align="start"
+			>
+				<p class="goal">My goal is to build full-stack projects, and eventually lead them.</p>
+				<div class="actions">
+					<CallToAction href="/work/">View projects</CallToAction>
+					<a href="#contact">Contact me</a>
+				</div>
+			</Hero>
 
-				<img
-					alt="Jeanine White smiling in a red plaid shirt and tortoise shell glasses"
-					width="480"
-					height="620"
-					src="/assets/portrait.jpg"
-				/>
+			<div class="initials" role="img" aria-label="Zym Makinano’s initials">ZM</div>
+		</section>
+
+		<section class="wrapper projects">
+			<header class="projects-header">
+				<div class="stack gap-2">
+					<h2>Projects</h2>
+					<p>Sample projects from the starter template. My own are on the way.</p>
+				</div>
+				<CallToAction href="/work/">
+					View all
+					<Icon icon="arrow-right" size="1.2em" />
+				</CallToAction>
 			</header>
 
-			<Skills />
-		</div>
-
-		<main class="wrapper stack gap-20 lg:gap-30">
-			<section class="section with-cta">
-				<header class="section-header stack gap-2 lg:gap-4">
-					<h3>Selected Work</h3>
-					<p>Take a look below at some of my featured work for clients from the past few years.</p>
-				</header>
-
-				<div class="gallery">
-					<Grid variant="offset">
-						{projects.map((project) => (
-							<li>
-								<PortfolioPreview project={project} />
-							</li>
-						))}
-					</Grid>
-				</div>
-
-				<div class="cta">
-					<CallToAction href="/work/">
-						View All
-						<Icon icon="arrow-right" size="1.2em" />
-					</CallToAction>
-				</div>
-			</section>
-
-			<section class="section">
-				<header class="section-header stack gap-2 lg:gap-4">
-					<h3>Mentions</h3>
-					<p>
-						I have been fortunate enough to receive praise for my work in several publications. Take
-						a look below to learn more.
-					</p>
-				</header>
-
-				<div class="gallery">
-					<Grid variant="small">
-						{['Medium', 'BuzzFeed', 'The Next Web', 'awwwards.', 'TechCrunch'].map((brand) => (
-							<li class="mention-card">
-								<p>{brand}</p>
-							</li>
-						))}
-					</Grid>
-				</div>
-			</section>
-		</main>
+			<Grid variant="offset">
+				{projects.map((project) => (
+					<li>
+						<PortfolioPreview project={project} />
+					</li>
+				))}
+			</Grid>
+		</section>
 
 		<ContactCTA />
-	</div>
+	</main>
 </BaseLayout>
 
 <style>
-	.hero {
-		display: flex;
-		flex-direction: column;
+	.intro {
+		display: grid;
+		gap: 2.5rem;
 		align-items: center;
-		gap: 2rem;
 	}
 
-	.roles {
-		display: none;
+	.goal {
+		max-width: 37ch;
+		font-size: var(--text-md);
 	}
 
-	.hero img {
-		aspect-ratio: 5 / 4;
-		object-fit: cover;
-		object-position: top;
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem 1.5rem;
+		margin-top: 1rem;
+		font-size: var(--text-md);
+	}
+
+	.initials {
+		display: grid;
+		place-items: center;
+		width: 100%;
+		max-width: 22rem;
+		aspect-ratio: 1;
 		border-radius: var(--radius-lg);
+		background-color: var(--accent);
+		color: var(--primary);
+		font-size: 7rem;
+		font-weight: 600;
+		letter-spacing: -0.04em;
 	}
 
-	@media (min-width: 50em) {
-		.hero {
-			display: grid;
-			grid-template-columns: 6fr 4fr;
-			gap: 3.75rem;
-		}
-
-		.roles {
-			margin-top: 0.5rem;
-			display: flex;
-			gap: 0.5rem;
-		}
-
-		.hero img {
-			aspect-ratio: 3 / 4;
-			object-fit: cover;
-		}
-	}
-
-	/* ====================================================== */
-
-	.section {
+	.projects {
 		display: grid;
 		gap: 2rem;
 	}
 
-	.section-header {
-		justify-self: center;
-		text-align: center;
-		max-width: 50ch;
-		font-size: var(--text-md);
-		color: var(--text-muted);
+	.projects-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
 	}
 
-	.section-header h3 {
-		color: var(--text);
+	.projects-header h2 {
 		font-size: var(--text-2xl);
 	}
 
+	.projects-header p {
+		color: var(--text-muted);
+	}
+
 	@media (min-width: 50em) {
-		.section {
-			grid-template-columns: repeat(4, 1fr);
-			grid-template-areas: 'header header header header' 'gallery gallery gallery gallery';
-			gap: 5rem;
+		.intro {
+			grid-template-columns: 3fr 2fr;
+			padding-block: 2rem;
 		}
 
-		.section.with-cta {
-			grid-template-areas: 'header header header cta' 'gallery gallery gallery gallery';
-		}
-
-		.section-header {
-			grid-area: header;
-			font-size: var(--text-lg);
-		}
-
-		.section-header h3 {
-			font-size: var(--text-3xl);
-		}
-
-		.with-cta .section-header {
-			justify-self: flex-start;
-			text-align: left;
-		}
-
-		.gallery {
-			grid-area: gallery;
-		}
-
-		.cta {
-			grid-area: cta;
+		.initials {
 			justify-self: end;
 		}
-	}
 
-	/* ====================================================== */
-
-	.mention-card {
-		display: flex;
-		height: 7rem;
-		justify-content: center;
-		align-items: center;
-		text-align: center;
-		border-radius: var(--radius-lg);
-		color: var(--text-muted);
-		background-color: var(--surface);
-	}
-
-	@media (min-width: 50em) {
-		.mention-card {
-			height: 9.5rem;
+		.projects-header h2 {
+			font-size: var(--text-3xl);
 		}
 	}
 </style>
