@@ -23,15 +23,18 @@ const currentYear = new Date().getFullYear();
 		display: flex;
 		flex-direction: column;
 		gap: 3rem;
+		width: 100%;
+		max-width: 69rem;
+		margin-inline: auto;
 		margin-top: auto;
-		padding: 3rem 2rem 3rem;
+		padding: 4rem 1.5rem 3rem;
 		text-align: center;
-		color: var(--gray-400);
+		color: var(--text-muted);
 		font-size: var(--text-sm);
 	}
 
 	footer a {
-		color: var(--gray-400);
+		color: var(--text-muted);
 		text-decoration: 1px solid underline transparent;
 		text-underline-offset: 0.25em;
 		transition: text-decoration-color var(--theme-transition);
@@ -59,7 +62,7 @@ const currentYear = new Date().getFullYear();
 		footer {
 			flex-direction: row;
 			justify-content: space-between;
-			padding: 2.5rem 5rem;
+			padding-block: 5rem 2.5rem;
 		}
 
 		.group {
