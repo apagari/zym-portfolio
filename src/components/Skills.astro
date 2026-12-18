@@ -1,59 +1,75 @@
 ---
-import Icon from './Icon.astro';
+const groups = [
+	{
+		name: 'Languages',
+		skills: [{ name: 'C', note: 'My strongest language' }],
+	},
+	{
+		name: 'Frameworks',
+		skills: [
+			{ name: 'NestJS', note: 'Practicing now' },
+			{ name: 'Astro', note: 'Just getting started, beginning with this site' },
+		],
+	},
+];
 ---
 
-<section class="box skills">
-	<div class="stack gap-2 lg:gap-4">
-		<Icon icon="terminal-window" color="var(--primary)" size="2rem" />
-		<h2>Full Stack</h2>
-		<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod.</p>
-	</div>
-	<div class="stack gap-2 lg:gap-4">
-		<Icon icon="trophy" color="var(--primary)" size="2rem" />
-		<h2>Industry Leader</h2>
-		<p>Neque viverra justo nec ultrices dui. Est ultricies integer quis auctor elit.</p>
-	</div>
-	<div class="stack gap-2 lg:gap-4">
-		<Icon icon="strategy" color="var(--primary)" size="2rem" />
-		<h2>Strategy-Minded</h2>
-		<p>Urna porttitor rhoncus dolor purus non enim praesent ornare.</p>
-	</div>
-</section>
+<div class="skills">
+	{groups.map((group) => (
+		<div class="group">
+			<h3>{group.name}</h3>
+			<ul>
+				{group.skills.map((skill) => (
+					<li>
+						<strong>{skill.name}</strong>
+						<span>{skill.note}</span>
+					</li>
+				))}
+			</ul>
+		</div>
+	))}
+</div>
 
 <style>
-	.box {
-		border-radius: var(--radius-lg);
+	.skills {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.group {
 		padding: 1.5rem;
+		border-radius: var(--radius-lg);
 		background-color: var(--surface);
 	}
 
-	.skills {
-		display: flex;
-		flex-direction: column;
-		gap: 3rem;
+	h3 {
+		margin-bottom: 1rem;
+		color: var(--primary);
+		font-size: var(--text-md);
 	}
 
-	.skills h2 {
-		font-size: var(--text-lg);
+	ul {
+		display: grid;
+		gap: 0.75rem;
+		padding: 0;
+		list-style: none;
 	}
 
-	.skills p {
+	li {
+		display: grid;
+	}
+
+	strong {
+		font-weight: 600;
+	}
+
+	span {
 		color: var(--text-muted);
 	}
 
 	@media (min-width: 50em) {
-		.box {
-			padding: 2.5rem;
-		}
-
 		.skills {
-			display: grid;
-			grid-template-columns: repeat(3, 1fr);
-			gap: 3rem;
-		}
-
-		.skills h2 {
-			font-size: var(--text-xl);
+			grid-template-columns: 1fr 1fr;
 		}
 	}
 </style>

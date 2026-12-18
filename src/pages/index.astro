@@ -6,6 +6,7 @@ import Grid from '../components/Grid.astro';
 import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
 import PortfolioPreview from '../components/PortfolioPreview.astro';
+import Skills from '../components/Skills.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = (await getCollection('work'))
@@ -52,6 +53,11 @@ const projects = (await getCollection('work'))
 			</Grid>
 		</section>
 
+		<section class="wrapper skills-section">
+			<h2>Skills</h2>
+			<Skills />
+		</section>
+
 		<ContactCTA />
 	</main>
 </BaseLayout>
@@ -91,7 +97,8 @@ const projects = (await getCollection('work'))
 		letter-spacing: -0.04em;
 	}
 
-	.projects {
+	.projects,
+	.skills-section {
 		display: grid;
 		gap: 2rem;
 	}
@@ -104,7 +111,7 @@ const projects = (await getCollection('work'))
 		gap: 1.5rem;
 	}
 
-	.projects-header h2 {
+	h2 {
 		font-size: var(--text-2xl);
 	}
 
@@ -122,7 +129,7 @@ const projects = (await getCollection('work'))
 			justify-self: end;
 		}
 
-		.projects-header h2 {
+		h2 {
 			font-size: var(--text-3xl);
 		}
 	}
