@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import photo from '../assets/zym-makinano.png';
 import { getCollection } from 'astro:content';
 import CallToAction from '../components/CallToAction.astro';
 import ContactCTA from '../components/ContactCTA.astro';
@@ -29,7 +31,15 @@ const projects = (await getCollection('work'))
 				</div>
 			</Hero>
 
-			<div class="initials" role="img" aria-label="Zym Makinano’s initials">ZM.</div>
+			<Image
+				class="photo"
+				src={photo}
+				alt="Zym Makinano, smiling, in a black polo shirt"
+				widths={[352, 528, 704, 1056]}
+				sizes="(min-width: 25em) 22rem, 100vw"
+				loading="eager"
+				fetchpriority="high"
+			/>
 		</section>
 
 		<section class="wrapper projects">
@@ -83,18 +93,17 @@ const projects = (await getCollection('work'))
 		font-size: var(--text-md);
 	}
 
-	.initials {
-		display: grid;
-		place-items: center;
+	.photo {
 		width: 100%;
 		max-width: 22rem;
-		aspect-ratio: 1;
+		height: auto;
 		border-radius: var(--radius-lg);
 		background-color: var(--accent);
-		color: var(--primary);
-		font-size: 7rem;
-		font-weight: 600;
-		letter-spacing: -0.04em;
+	}
+
+	/* A lighter green keeps dark hair and clothes visible. */
+	:global(.theme-dark) .photo {
+		background-color: var(--primary);
 	}
 
 	.projects,
@@ -125,7 +134,7 @@ const projects = (await getCollection('work'))
 			padding-block: 2rem;
 		}
 
-		.initials {
+		.photo {
 			justify-self: end;
 		}
 
