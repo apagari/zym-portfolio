@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 ---
 
 <theme-toggle>
-	<button>
+	<button type="button">
 		<span class="sr-only">Dark theme</span>
 		<span class="icon light">
 			<Icon icon="sun" />
@@ -29,10 +29,11 @@ import Icon from './Icon.astro';
 		z-index: 1;
 		position: relative;
 		display: flex;
-		padding: 0.5rem;
-		width: 2rem;
-		height: 2rem;
-		font-size: 1rem;
+		align-items: center;
+		justify-content: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		font-size: 1.125rem;
 		color: var(--text-muted);
 	}
 
@@ -84,8 +85,15 @@ import Icon from './Icon.astro';
 				button.setAttribute('aria-pressed', String(dark));
 			};
 
-			// Toggle the theme when a user clicks the button.
-			button.addEventListener('click', () => setTheme(!this.isDark()));
+			// Switch the theme and remember the choice.
+			button.addEventListener('click', () => {
+				setTheme(!this.isDark());
+				try {
+					localStorage.setItem('theme', this.isDark() ? 'dark' : 'light');
+				} catch {
+					// Storage is blocked, so the choice lasts only until the page changes.
+				}
+			});
 
 			// Initialize button state to reflect current theme.
 			setTheme(this.isDark());

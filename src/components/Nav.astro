@@ -32,7 +32,7 @@ const isCurrentPage = (href: string) => {
 		</a>
 		<menu-button>
 			<template>
-				<button class="menu-button" aria-expanded="false">
+				<button type="button" class="menu-button" aria-expanded="false" aria-controls="menu-content">
 					<span class="sr-only">Menu</span>
 					<Icon icon="list" />
 				</button>
@@ -118,6 +118,13 @@ const isCurrentPage = (href: string) => {
 				if (!btn.hidden && (e.target as Element).closest('a')) setExpanded(false);
 			});
 
+			// Close the menu with Escape and return focus to the button.
+			document.addEventListener('keydown', (e) => {
+				if (e.key !== 'Escape' || btn.hidden || menu.hidden) return;
+				setExpanded(false);
+				btn.focus();
+			});
+
 			// Hide menu button for large screens.
 			const handleViewports = (e: MediaQueryList | MediaQueryListEvent) => {
 				setExpanded(e.matches);
@@ -188,17 +195,17 @@ const isCurrentPage = (href: string) => {
 		margin: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 1rem;
-		font-size: var(--text-md);
+		font-size: var(--text-lg);
 		line-height: 1.2;
 		list-style: none;
-		padding: 2rem;
+		padding: 0.75rem 1.5rem;
 		background-color: var(--surface);
 		border-block: 1px solid var(--border);
 	}
 
 	.link {
-		display: inline-block;
+		display: block;
+		padding-block: 0.75rem;
 		color: var(--text-muted);
 		text-decoration: none;
 	}
@@ -216,7 +223,7 @@ const isCurrentPage = (href: string) => {
 		display: flex;
 		justify-content: space-between;
 		gap: 0.75rem;
-		padding: 1.5rem 2rem 1.5rem 1.5rem;
+		padding: 1rem 1.5rem 1rem 1rem;
 		background-color: var(--surface);
 		border-bottom: 1px solid var(--border);
 	}
