@@ -5,7 +5,7 @@ role: Individual project, starting from the Astro Portfolio template
 year: 2026
 order: 3
 img: ../../assets/projects/portfolio.png
-img_alt: Home page of this portfolio, with an introduction and a green block showing the initials ZM
+img_alt: Home page of this portfolio, with an introduction and a green block showing the initials “ZM.”
 tags:
   - Astro
   - TypeScript
