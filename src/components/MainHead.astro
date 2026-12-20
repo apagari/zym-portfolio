@@ -12,13 +12,26 @@ const {
 	title = 'Zym Makinano | Portfolio',
 	description = 'Portfolio of Zym Makinano, an IT student who enjoys backend work and is learning to build complete projects.',
 } = Astro.props;
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const previewImage = new URL('/og-image.png', Astro.site);
 ---
 
 <meta charset="utf-8" />
-<meta name="description" property="og:description" content={description} />
-<meta name="viewport" content="width=device-width" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="generator" content={Astro.generator} />
 <title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={pageUrl} />
+
+<!-- Preview shown when a link to the site is shared -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={pageUrl} />
+<meta property="og:image" content={previewImage} />
+<meta property="og:image:alt" content="Zym Makinano, IT student portfolio" />
+<meta name="twitter:card" content="summary_large_image" />
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" />

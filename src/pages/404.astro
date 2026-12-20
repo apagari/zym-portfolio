@@ -1,8 +1,25 @@
 ---
+import CallToAction from '../components/CallToAction.astro';
 import Hero from '../components/Hero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Not Found" description="404 Error — this page was not found">
-	<Hero title="Page Not Found" tagline="Not found" />
+<BaseLayout title="Page not found | Zym Makinano" description="This page could not be found.">
+	<main class="wrapper not-found">
+		<Hero
+			title="Page not found"
+			tagline="The link may be old, or the address may have a typo."
+			align="start"
+		>
+			<div>
+				<CallToAction href="/">Go to Home</CallToAction>
+			</div>
+		</Hero>
+	</main>
 </BaseLayout>
+
+<style>
+	.not-found {
+		padding-block: 3rem 5rem;
+	}
+</style>
