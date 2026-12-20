@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import introductionToCss from '../assets/certificates/introduction-to-css.jpg';
+import introductionToHtml from '../assets/certificates/introduction-to-html.png';
+import introductionToJavaScript from '../assets/certificates/introduction-to-javascript.png';
+
+const certificates = [
+	{
+		course: 'Introduction to HTML',
+		issued: 'December 2026',
+		img: introductionToHtml,
+		url: 'https://www.sololearn.com/en/certificates/CC-QJTOG3SM',
+	},
+	{
+		course: 'Introduction to CSS',
+		issued: 'December 2026',
+		img: introductionToCss,
+		url: 'https://www.sololearn.com/en/certificates/CC-XXEZT7EJ',
+	},
+	{
+		course: 'Introduction to JavaScript',
+		issued: 'December 2026',
+		img: introductionToJavaScript,
+		url: 'https://www.sololearn.com/en/certificates/CC-DWNJ4CAT',
+	},
+];
+---
+
+<ul>
+	{certificates.map(({ course, issued, img, url }) => (
+		<li>
+			<Image
+				src={img}
+				alt={`SoloLearn course certificate for ${course}, awarded to Zym Makinano`}
+				widths={[320, 640]}
+				sizes="(min-width: 35em) 14rem, 100vw"
+			/>
+			<div>
+				<h3>{course}</h3>
+				<p>SoloLearn, {issued}</p>
+				<a href={url}>View certificate<span class="sr-only"> for {course}</span></a>
+			</div>
+		</li>
+	))}
+</ul>
+
+<style>
+	ul {
+		display: grid;
+		gap: 1.5rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: grid;
+		gap: 1.25rem;
+		align-items: center;
+		padding: 1.5rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		background-color: var(--surface);
+	}
+
+	img {
+		width: 100%;
+		height: auto;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+	}
+
+	h3 {
+		font-size: var(--text-lg);
+	}
+
+	p {
+		color: var(--text-muted);
+	}
+
+	a {
+		display: inline-block;
+		margin-top: 0.5rem;
+	}
+
+	@media (min-width: 35em) {
+		li {
+			grid-template-columns: 14rem 1fr;
+		}
+	}
+</style>
