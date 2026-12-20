@@ -7,7 +7,7 @@ const { email } = Astro.props;
 ---
 
 <contact-form data-email={email}>
-	<form novalidate hidden>
+	<form novalidate>
 		<div class="field">
 			<label for="name">Your name</label>
 			<input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
@@ -85,17 +85,19 @@ const { email } = Astro.props;
 					'Your email app should now open with the message ready. Press send there to finish. If nothing opened, copy my email address instead.';
 				window.location.href = `mailto:${this.dataset.email}?subject=${subject}&body=${body}`;
 			});
-
-			form.hidden = false;
 		}
 	}
 	customElements.define('contact-form', ContactForm);
 </script>
 
 <style>
-	form:not([hidden]) {
+	form {
 		display: grid;
 		gap: 1.25rem;
+	}
+
+	:global(html:not(.js)) form {
+		display: none;
 	}
 
 	.field {

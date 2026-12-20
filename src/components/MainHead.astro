@@ -1,4 +1,6 @@
 ---
+import font400 from '@fontsource/figtree/files/figtree-latin-400-normal.woff2?url';
+import font600 from '@fontsource/figtree/files/figtree-latin-600-normal.woff2?url';
 import '@fontsource/figtree/400.css';
 import '@fontsource/figtree/600.css';
 import '../styles/global.css';
@@ -33,6 +35,10 @@ const previewImage = new URL('/og-image.png', Astro.site);
 <meta property="og:image:alt" content="Zym Makinano, IT student portfolio" />
 <meta name="twitter:card" content="summary_large_image" />
 
+<!-- Load the font early so text does not move when it arrives -->
+<link rel="preload" href={font400} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={font600} as="font" type="font/woff2" crossorigin />
+
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" />
 <script is:inline>
@@ -46,5 +52,7 @@ const previewImage = new URL('/og-image.png', Astro.site);
 		}
 		const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
 		document.documentElement.classList.toggle('theme-dark', dark);
+		// Lets CSS hide controls that only work with JavaScript.
+		document.documentElement.classList.add('js');
 	})();
 </script>

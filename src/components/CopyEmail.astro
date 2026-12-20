@@ -7,7 +7,7 @@ const { email } = Astro.props;
 ---
 
 <copy-email data-email={email}>
-	<button type="button" hidden>Copy email</button>
+	<button type="button">Copy email</button>
 	<span role="status"></span>
 </copy-email>
 
@@ -25,8 +25,6 @@ const { email } = Astro.props;
 					status.textContent = 'Could not copy. Select the address instead.';
 				}
 			});
-
-			button.hidden = false;
 		}
 	}
 	customElements.define('copy-email', CopyEmail);
@@ -49,6 +47,10 @@ const { email } = Astro.props;
 		font: inherit;
 		font-weight: 600;
 		cursor: pointer;
+	}
+
+	:global(html:not(.js)) button {
+		display: none;
 	}
 
 	button:hover {
