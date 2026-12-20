@@ -73,6 +73,19 @@ const projects = (await getCollection('work'))
 </BaseLayout>
 
 <style>
+	/* Soft green shape with a curved edge behind the menu and introduction. */
+	main::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 38rem;
+		border-radius: 0 0 50% 50% / 0 0 3rem 3rem;
+		background-color: color-mix(in srgb, var(--accent) 50%, var(--bg));
+	}
+
 	.intro {
 		display: grid;
 		gap: 2.5rem;
