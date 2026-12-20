@@ -1,0 +1,154 @@
+---
+interface Props {
+	email: string;
+}
+
+const { email } = Astro.props;
+---
+
+<contact-form data-email={email}>
+	<form novalidate hidden>
+		<div class="field">
+			<label for="name">Your name</label>
+			<input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+			<p id="name-error" class="error"></p>
+		</div>
+		<div class="field">
+			<label for="email">Your email</label>
+			<input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+			<p id="email-error" class="error"></p>
+		</div>
+		<div class="field">
+			<label for="message">Message</label>
+			<textarea id="message" name="message" rows="6" required aria-describedby="message-error"></textarea>
+			<p id="message-error" class="error"></p>
+		</div>
+		<button type="submit">Open in email app</button>
+		<p class="status" role="status"></p>
+	</form>
+	<noscript>
+		<p>The form needs JavaScript. You can still email me using the address on this page.</p>
+	</noscript>
+</contact-form>
+
+<script>
+	type Field = HTMLInputElement | HTMLTextAreaElement;
+
+	const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+	/** Returns an error message, or an empty string when the field is fine. */
+	const getError = (field: Field) => {
+		const value = field.value.trim();
+		if (field.name === 'name' && !value) return 'Enter your name.';
+		if (field.name === 'email' && !value) return 'Enter your email address.';
+		if (field.name === 'email' && !emailPattern.test(value)) {
+			return 'Enter a full email address, such as name@example.com.';
+		}
+		if (field.name === 'message' && !value) return 'Write a message.';
+		return '';
+	};
+
+	class ContactForm extends HTMLElement {
+		connectedCallback() {
+			const form = this.querySelector('form')!;
+			const status = this.querySelector('[role="status"]')!;
+			const fields = [...form.querySelectorAll<Field>('input, textarea')];
+
+			const validate = (field: Field) => {
+				const error = getError(field);
+				field.setAttribute('aria-invalid', String(error !== ''));
+				document.getElementById(`${field.id}-error`)!.textContent = error;
+				return error === '';
+			};
+
+			// Once a field shows an error, recheck it as the visitor types.
+			fields.forEach((field) => {
+				field.addEventListener('input', () => {
+					if (field.getAttribute('aria-invalid') === 'true') validate(field);
+				});
+			});
+
+			form.addEventListener('submit', (event) => {
+				event.preventDefault();
+				status.textContent = '';
+
+				const invalid = fields.filter((field) => !validate(field));
+				if (invalid.length > 0) {
+					invalid[0].focus();
+					return;
+				}
+
+				const [name, email, message] = fields.map((field) => field.value.trim());
+				const subject = encodeURIComponent(`Portfolio message from ${name}`);
+				const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+				status.textContent =
+					'Your email app should now open with the message ready. Press send there to finish. If nothing opened, copy my email address instead.';
+				window.location.href = `mailto:${this.dataset.email}?subject=${subject}&body=${body}`;
+			});
+
+			form.hidden = false;
+		}
+	}
+	customElements.define('contact-form', ContactForm);
+</script>
+
+<style>
+	form:not([hidden]) {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.field {
+		display: grid;
+		gap: 0.4rem;
+	}
+
+	label {
+		font-weight: 600;
+	}
+
+	input,
+	textarea {
+		width: 100%;
+		padding: 0.75rem 1rem;
+		border: 1px solid var(--text-muted);
+		border-radius: var(--radius-sm);
+		background-color: var(--surface);
+		color: var(--text);
+		font: inherit;
+	}
+
+	textarea {
+		resize: vertical;
+	}
+
+	[aria-invalid='true'] {
+		border-color: var(--error);
+	}
+
+	.error {
+		color: var(--error);
+	}
+
+	.error:empty,
+	.status:empty {
+		display: none;
+	}
+
+	button {
+		justify-self: start;
+		padding: 0.75rem 1.5rem;
+		border: 0;
+		border-radius: var(--radius-sm);
+		background-color: var(--primary);
+		color: var(--on-primary);
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	button:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+</style>

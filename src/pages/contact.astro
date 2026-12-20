@@ -1,0 +1,87 @@
+---
+import ContactForm from '../components/ContactForm.astro';
+import CopyEmail from '../components/CopyEmail.astro';
+import Hero from '../components/Hero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const email = 'zymmakinano6@gmail.com';
+---
+
+<BaseLayout title="Contact | Zym Makinano" description="Send Zym Makinano a message by email.">
+	<main class="wrapper contact">
+		<Hero
+			title="Contact"
+			tagline="Have a question, a project or an opportunity? Send me a message."
+			align="start"
+		/>
+
+		<div class="columns">
+			<section>
+				<h2>Write a message</h2>
+				<ContactForm email={email} />
+			</section>
+
+			<section>
+				<h2>Other ways to reach me</h2>
+				<dl>
+					<div>
+						<dt>Email</dt>
+						<dd><a href={`mailto:${email}`}>{email}</a></dd>
+						<dd><CopyEmail email={email} /></dd>
+					</div>
+					<div>
+						<dt>GitHub</dt>
+						<dd><a href="https://github.com/apagari">github.com/apagari</a></dd>
+					</div>
+				</dl>
+			</section>
+		</div>
+	</main>
+</BaseLayout>
+
+<style>
+	.contact,
+	.columns {
+		display: grid;
+		gap: 3rem;
+	}
+
+	section {
+		display: grid;
+		gap: 1.5rem;
+		align-content: start;
+	}
+
+	h2 {
+		font-size: var(--text-xl);
+	}
+
+	dl {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	dt {
+		font-weight: 600;
+	}
+
+	dd {
+		margin: 0.25rem 0 0;
+		overflow-wrap: anywhere;
+	}
+
+	dd + dd {
+		margin-top: 0.75rem;
+	}
+
+	@media (min-width: 50em) {
+		.contact {
+			padding-top: 2rem;
+		}
+
+		.columns {
+			grid-template-columns: 3fr 2fr;
+			gap: 5rem;
+		}
+	}
+</style>

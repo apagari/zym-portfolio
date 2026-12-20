@@ -11,6 +11,7 @@
 	--primary: #2c6a48;
 	--on-primary: #f8f9f6;
 	--accent: #ddebe1;
+	--error: #a8322a;
 
 	/* Text sizes */
 	--text-sm: 0.9375rem;
@@ -46,6 +47,7 @@
 	--primary: #86c79f;
 	--on-primary: #131714;
 	--accent: #24382b;
+	--error: #f2a099;
 }
 
 html,
