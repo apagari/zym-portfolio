@@ -6,13 +6,17 @@ export const collections = {
 	work: defineCollection({
 		// Load Markdown files in the src/content/work directory.
 		loader: glob({ base: './src/content/work', pattern: '**/*.md' }),
-		schema: z.object({
+		schema: ({ image }) => z.object({
 			title: z.string(),
 			description: z.string(),
-			publishDate: z.coerce.date(),
+			role: z.string(),
+			year: z.number(),
+			// Lowest number is shown first, as the large card.
+			order: z.number(),
 			tags: z.array(z.string()),
-			img: z.string(),
-			img_alt: z.string().optional(),
+			img: image(),
+			img_alt: z.string(),
+			links: z.array(z.object({ label: z.string(), url: z.url() })).min(1),
 		}),
 	}),
 };

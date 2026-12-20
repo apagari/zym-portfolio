@@ -1,6 +1,6 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
-
+import { Image } from 'astro:assets';
 import ContactCTA from '../../components/ContactCTA.astro';
 import Hero from '../../components/Hero.astro';
 import Icon from '../../components/Icon.astro';
@@ -42,13 +42,34 @@ const { Content } = await render(entry);
 								))}
 							</div>
 							<p class="description">{entry.data.description}</p>
+							<dl>
+								<div>
+									<dt>My role</dt>
+									<dd>{entry.data.role}</dd>
+								</div>
+								<div>
+									<dt>Year</dt>
+									<dd>{entry.data.year}</dd>
+								</div>
+							</dl>
+							<p class="links">
+								{entry.data.links.map(({ label, url }) => (
+									<a href={url}>{label}</a>
+								))}
+							</p>
 						</div>
 					</Hero>
 				</div>
 			</header>
 			<main class="wrapper">
 				<div class="stack gap-10 content">
-					{entry.data.img && <img src={entry.data.img} alt={entry.data.img_alt || ''} />}
+					<Image
+						src={entry.data.img}
+						alt={entry.data.img_alt}
+						widths={[400, 800, 1200]}
+						sizes="(min-width: 50em) 45rem, 100vw"
+						loading="eager"
+					/>
 					<div class="content">
 						<Content />
 					</div>
@@ -74,12 +95,35 @@ const { Content } = await render(entry);
 		flex-direction: column;
 		padding-block: 0.5rem;
 		gap: 1.5rem;
-		justify-content: space-between;
 		align-items: flex-start;
+	}
+
+	dl {
+		display: grid;
+		gap: 0.5rem;
+		font-size: var(--text-md);
+	}
+
+	dt {
+		font-weight: 600;
+	}
+
+	dd {
+		margin: 0;
+		color: var(--text-muted);
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+		font-size: var(--text-md);
+		font-weight: 600;
 	}
 
 	.tags {
 		display: flex;
+		flex-wrap: wrap;
 		gap: 0.5rem;
 	}
 
@@ -102,7 +146,11 @@ const { Content } = await render(entry);
 	.content :global(h3),
 	.content :global(h4),
 	.content :global(h5) {
-		margin: 1.5rem 0;
+		margin: 2rem 0 0.75rem;
+	}
+
+	.content :global(h2) {
+		font-size: var(--text-xl);
 	}
 
 	.content :global(img) {
@@ -138,9 +186,9 @@ const { Content } = await render(entry);
 			align-self: flex-start;
 		}
 
-		.details {
-			flex-direction: row;
-			gap: 2.5rem;
+		dl {
+			grid-auto-flow: column;
+			gap: 3rem;
 		}
 
 		.content :global(blockquote) {
