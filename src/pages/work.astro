@@ -3,12 +3,15 @@ import { getCollection } from 'astro:content';
 import ContactCTA from '../components/ContactCTA.astro';
 import Grid from '../components/Grid.astro';
 import Hero from '../components/Hero.astro';
+import ProjectFilter from '../components/ProjectFilter.astro';
 import PortfolioPreview from '../components/PortfolioPreview.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = (await getCollection('work')).sort(
 	(a, b) => a.data.order - b.data.order,
 );
+
+const tags = [...new Set(projects.flatMap((project) => project.data.tags))].sort();
 ---
 
 <BaseLayout
@@ -22,10 +25,11 @@ const projects = (await getCollection('work')).sort(
 				tagline="School projects and this site, with what I did in each."
 				align="start"
 			/>
+			<ProjectFilter tags={tags} />
 			<h2 class="sr-only">All projects</h2>
 			<Grid>
 				{projects.map((project) => (
-					<li>
+					<li data-tags={JSON.stringify(project.data.tags)}>
 						<PortfolioPreview project={project} />
 					</li>
 				))}

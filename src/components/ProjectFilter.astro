@@ -1,0 +1,89 @@
+---
+interface Props {
+	tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+<project-filter hidden>
+	<div class="buttons" role="group" aria-label="Filter projects by technology">
+		<button type="button" data-tag="" aria-pressed="true">All</button>
+		{tags.map((tag) => (
+			<button type="button" data-tag={tag} aria-pressed="false">
+				{tag}
+			</button>
+		))}
+	</div>
+	<p role="status"></p>
+</project-filter>
+
+<script>
+	class ProjectFilter extends HTMLElement {
+		connectedCallback() {
+			const buttons = this.querySelectorAll('button');
+			const status = this.querySelector('[role="status"]')!;
+			const projects = document.querySelectorAll<HTMLElement>('[data-tags]');
+
+			const showTag = (tag: string) => {
+				let count = 0;
+				projects.forEach((project) => {
+					const tags: string[] = JSON.parse(project.dataset.tags!);
+					const matches = tag === '' || tags.includes(tag);
+					project.hidden = !matches;
+					if (matches) count++;
+				});
+				buttons.forEach((button) => {
+					button.setAttribute('aria-pressed', String(button.dataset.tag === tag));
+				});
+				status.textContent = `Showing ${count} of ${projects.length} projects`;
+			};
+
+			buttons.forEach((button) => {
+				button.addEventListener('click', () => showTag(button.dataset.tag!));
+			});
+
+			// The buttons only work with JavaScript, so they stay hidden without it.
+			showTag('');
+			this.hidden = false;
+		}
+	}
+	customElements.define('project-filter', ProjectFilter);
+</script>
+
+<style>
+	project-filter:not([hidden]) {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	button {
+		padding: 0.5rem 1rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+		background-color: var(--surface);
+		color: var(--text);
+		font: inherit;
+		cursor: pointer;
+	}
+
+	button:hover {
+		border-color: var(--primary);
+	}
+
+	button[aria-pressed='true'] {
+		border-color: var(--primary);
+		background-color: var(--primary);
+		color: var(--on-primary);
+	}
+
+	p {
+		color: var(--text-muted);
+	}
+</style>
