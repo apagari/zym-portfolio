@@ -28,7 +28,7 @@ const { Content } = await render(entry);
 
 <BaseLayout title={`${entry.data.title} | Zym Makinano`} description={entry.data.description}>
 	<div class="stack gap-20">
-		<div class="stack gap-15">
+		<main class="stack gap-15">
 			<header>
 				<div class="wrapper stack gap-2">
 					<a class="back-link" href="/work/">
@@ -61,7 +61,7 @@ const { Content } = await render(entry);
 					</Hero>
 				</div>
 			</header>
-			<main class="wrapper">
+			<div class="wrapper">
 				<div class="stack gap-10 content">
 					<Image
 						src={entry.data.img}
@@ -74,8 +74,8 @@ const { Content } = await render(entry);
 						<Content />
 					</div>
 				</div>
-			</main>
-		</div>
+			</div>
+		</main>
 		<ContactCTA />
 	</div>
 </BaseLayout>
